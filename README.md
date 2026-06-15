@@ -208,6 +208,20 @@ docker run -p 8080:8080 \
   weather-currency-agent
 ```
 
+### Persist conversation history (volume mount)
+
+The H2 database stores chat history at `/app/data/` inside the container. To persist data across container restarts, mount a volume:
+
+```bash
+docker run -p 8080:8080 \
+  -v ./data:/app/data \
+  -e GOOGLE_API_KEY="your_key" \
+  -e WEATHER_API_KEY="your_key" \
+  weather-currency-agent
+```
+
+> Without the volume mount, conversation history is lost when the container is removed.
+
 The Dockerfile uses a **multi-stage build**:
 1. **Stage 1** — Builds the JAR using `maven:3-eclipse-temurin-25`
 2. **Stage 2** — Runs the app on `eclipse-temurin:25-jdk-alpine`
